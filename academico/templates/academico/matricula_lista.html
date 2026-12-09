@@ -1,0 +1,62 @@
+{% extends "academico/base.html" %}
+{% block title %}Matrículas{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Matrículas</h1>
+  {% if user.is_authenticated %}
+    <a href="{% url 'criar_matricula' %}" class="btn btn-primary">+ Nova Matrícula</a>
+  {% endif %}
+</div>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-6">
+    <input type="text" name="q" value="{{ busca }}" class="form-control" placeholder="Buscar por matrícula, aluno ou disciplina...">
+  </div>
+  <div class="col-md-3">
+    <select name="status" class="form-select">
+      <option value="">Todos os status</option>
+      {% for codigo, rotulo in status_choices %}
+        <option value="{{ codigo }}" {% if status_filtro == codigo %}selected{% endif %}>{{ rotulo }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <button type="submit" class="btn btn-dark w-100">Filtrar</button>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0">
+      <thead>
+        <tr>
+          <th>Aluno</th>
+          <th>Disciplina</th>
+          <th>Status</th>
+          <th>Nota Final</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in matriculas %}
+          <tr>
+            <td>{{ m.alunoEstudantedoNES }}</td>
+            <td>{{ m.diisciplina }}</td>
+            <td>{{ m.get_status_display }}</td>
+            <td>{{ m.nota_finalfinal|default:"-" }}</td>
+            <td>
+              <a href="{% url 'detalhe_matricula' m.pk %}" class="btn btn-sm btn-outline-secondary">Detalhes</a>
+              {% if user.is_authenticated %}
+                <a href="{% url 'editar_matricula' m.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a href="{% url 'excluir_matricula' m.pk %}" class="btn btn-sm btn-outline-danger">Excluir</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-center text-muted py-3">Nenhuma matrícula encontrada.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

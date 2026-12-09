@@ -1,0 +1,31 @@
+{% extends "academico/base.html" %}
+{% block title %}{{ aluno }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h1 class="h4">{{ aluno }}</h1>
+    <p class="mb-1"><strong>Matrícula:</strong> {{ aluno.matricula }}</p>
+    <p class="mb-1"><strong>Curso:</strong> {{ aluno.curso }}</p>
+    <p class="mb-3"><strong>Usuário:</strong> {{ aluno.usuario.username }}</p>
+    <a href="{% url 'lista_alunos' %}" class="btn btn-secondary btn-sm">Voltar</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'editar_aluno' aluno.pk %}" class="btn btn-primary btn-sm">Editar</a>
+      <a href="{% url 'excluir_aluno' aluno.pk %}" class="btn btn-danger btn-sm">Excluir</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white"><strong>Matrículas do aluno</strong></div>
+  <ul class="list-group list-group-flush">
+    {% for m in matriculas %}
+      <li class="list-group-item d-flex justify-content-between">
+        <span>{{ m.diisciplina }}</span>
+        <span>{{ m.get_status_display }} {% if m.nota_finalfinal is not None %}| Nota: {{ m.nota_finalfinal }}{% endif %}</span>
+      </li>
+    {% empty %}
+      <li class="list-group-item text-muted">Nenhuma matrícula vinculada.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

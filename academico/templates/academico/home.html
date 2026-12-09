@@ -1,0 +1,66 @@
+{% extends "academico/base.html" %}
+{% block title %}Início - NES Acadêmico{% endblock %}
+{% block content %}
+<div class="p-4 bg-white rounded shadow-sm mb-4">
+  <h1 class="h3 mb-2">Sistema de Gestão Acadêmica — NES</h1>
+  <p class="text-muted mb-0">Controle de disciplinas, estudantes do NES e matrículas com arquitetura MTV e ORM Django.</p>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6 text-muted">Disciplinas Ativas</h2>
+        <p class="display-6 fw-bold mb-2">{{ total_disciplinas }}</p>
+        <a href="{% url 'lista_disciplinas' %}" class="btn btn-sm btn-primary">Ver disciplinas</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6 text-muted">Alunos Cadastrados</h2>
+        <p class="display-6 fw-bold mb-2">{{ total_alunos }}</p>
+        <a href="{% url 'lista_alunos' %}" class="btn btn-sm btn-primary">Ver alunos</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6 text-muted">Matrículas Ativas</h2>
+        <p class="display-6 fw-bold mb-2">{{ total_matriculas_ativas }}</p>
+        <a href="{% url 'lista_matriculas' %}" class="btn btn-sm btn-primary">Ver matrículas</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white"><strong>Últimas Matrículas (não trancadas)</strong></div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>Aluno</th>
+          <th>Disciplina</th>
+          <th>Status</th>
+          <th>Nota Final</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in ultimas_matriculas %}
+          <tr>
+            <td><a href="{% url 'detalhe_aluno' m.alunoEstudantedoNES.pk %}">{{ m.alunoEstudantedoNES }}</a></td>
+            <td><a href="{% url 'detalhe_disciplina' m.diisciplina.pk %}">{{ m.diisciplina }}</a></td>
+            <td>{{ m.get_status_display }}</td>
+            <td>{{ m.nota_finalfinal|default:"-" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="text-center text-muted py-3">Nenhuma matrícula encontrada.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

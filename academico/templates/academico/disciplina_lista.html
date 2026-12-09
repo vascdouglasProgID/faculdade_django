@@ -1,0 +1,60 @@
+{% extends "academico/base.html" %}
+{% block title %}Disciplinas{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Disciplinas</h1>
+  {% if user.is_authenticated %}
+    <a href="{% url 'criar_disciplina' %}" class="btn btn-primary">+ Nova Disciplina</a>
+  {% endif %}
+</div>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-6">
+    <input type="text" name="q" value="{{ busca }}" class="form-control" placeholder="Buscar por código ou nome...">
+  </div>
+  <div class="col-md-3 d-flex align-items-center">
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" name="ativas" value="1" id="chkAtivas" {% if apenas_ativas == '1' %}checked{% endif %}>
+      <label class="form-check-label" for="chkAtivas">Somente ativas</label>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <button type="submit" class="btn btn-dark w-100">Filtrar</button>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Nome</th>
+          <th>Carga Horária</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in disciplinas %}
+          <tr>
+            <td>{{ d.codigo }}</td>
+            <td><a href="{% url 'detalhe_disciplina' d.pk %}">{{ d.nome }}</a></td>
+            <td>{{ d.carga_horaria_dele }}h</td>
+            <td>{{ d.ativa|yesno:"Ativa,Inativa" }}</td>
+            <td>
+              <a href="{% url 'detalhe_disciplina' d.pk %}" class="btn btn-sm btn-outline-secondary">Detalhes</a>
+              {% if user.is_authenticated %}
+                <a href="{% url 'editar_disciplina' d.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a href="{% url 'excluir_disciplina' d.pk %}" class="btn btn-sm btn-outline-danger">Excluir</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-center text-muted py-3">Nenhuma disciplina encontrada.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

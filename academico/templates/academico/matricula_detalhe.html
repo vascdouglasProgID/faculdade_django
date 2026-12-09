@@ -1,0 +1,19 @@
+{% extends "academico/base.html" %}
+{% block title %}{{ matricula }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h1 class="h4">Detalhes da Matrícula</h1>
+    <p class="mb-1"><strong>Aluno:</strong> {{ matricula.alunoEstudantedoNES }}</p>
+    <p class="mb-1"><strong>Disciplina:</strong> {{ matricula.diisciplina }}</p>
+    <p class="mb-1"><strong>Situação:</strong> {{ matricula.get_status_display }}</p>
+    <p class="mb-1"><strong>Nota final:</strong> {{ matricula.nota_finalfinal|default:"Não informada" }}</p>
+    <p class="mb-3"><strong>Data da matrícula:</strong> {{ matricula.data_matricula }}</p>
+    <a href="{% url 'lista_matriculas' %}" class="btn btn-secondary btn-sm">Voltar</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'editar_matricula' matricula.pk %}" class="btn btn-primary btn-sm">Editar</a>
+      <a href="{% url 'excluir_matricula' matricula.pk %}" class="btn btn-danger btn-sm">Excluir</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

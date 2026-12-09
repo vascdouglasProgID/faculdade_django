@@ -1,0 +1,31 @@
+{% extends "academico/base.html" %}
+{% block title %}{{ disciplina }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h1 class="h4">{{ disciplina }}</h1>
+    <p class="mb-1"><strong>Código:</strong> {{ disciplina.codigo }}</p>
+    <p class="mb-1"><strong>Carga horária:</strong> {{ disciplina.carga_horaria_dele }}h</p>
+    <p class="mb-3"><strong>Situação:</strong> {{ disciplina.ativa|yesno:"Ativa,Inativa" }}</p>
+    <a href="{% url 'lista_disciplinas' %}" class="btn btn-secondary btn-sm">Voltar</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'editar_disciplina' disciplina.pk %}" class="btn btn-primary btn-sm">Editar</a>
+      <a href="{% url 'excluir_disciplina' disciplina.pk %}" class="btn btn-danger btn-sm">Excluir</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white"><strong>Alunos matriculados</strong></div>
+  <ul class="list-group list-group-flush">
+    {% for m in matriculas %}
+      <li class="list-group-item d-flex justify-content-between">
+        <span>{{ m.alunoEstudantedoNES }}</span>
+        <span>{{ m.get_status_display }} {% if m.nota_finalfinal is not None %}| Nota: {{ m.nota_finalfinal }}{% endif %}</span>
+      </li>
+    {% empty %}
+      <li class="list-group-item text-muted">Nenhuma matrícula nesta disciplina.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
